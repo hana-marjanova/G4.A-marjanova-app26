@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BookPoint</title>
+
+    <style>
+
+        /* CELÁ STRÁNKA */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ffd6e7, #fff0f6);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* HLAVNÍ KONTEJNER */
+        .container {
+            width: 90%;
+            max-width: 750px;
+            margin: 40px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+        }
+
+        /* LOGO */
+        .logo {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .logo img {
+            width: 180px;
+            border-radius: 50%;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.15);
+        }
+
+        /* NADPIS */
+        h1 {
+            text-align: center;
+            color: #e91e63;
+            margin-bottom: 30px;
+        }
+
+        /* SEKCE PRODUKTŮ */
+        .produkt {
+            background-color: #fff5fa;
+            border: 2px solid #ffb6d1;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .produkt h2 {
+            margin-top: 0;
+            color: #c2185b;
+        }
+
+        .cena {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        /* INPUTY */
+        input[type="number"],
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"] {
+
+            width: 95%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: 1px solid #ff80ab;
+            font-size: 16px;
+        }
+
+        /* CELKOVÁ CENA */
+        .celkem {
+            text-align: center;
+            font-size: 25px;
+            font-weight: bold;
+            color: #d81b60;
+            margin-top: 25px;
+        }
+
+        /* TLAČÍTKO */
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            background-color: #ff2f75;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 22px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #c2185b;
+        }
+
+        /* ZPRÁVA */
+        .zprava {
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+            color: green;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- LOGO -->
+        <div class="logo">
+
+            <img src="logo.png" alt="BookPoint Logo">
+
+        </div>
+
+        <!-- NADPIS -->
+        <h1>BookPoint</h1>
+
+        <!-- ÚDAJE ZÁKAZNÍKA -->
+        <div class="produkt">
+
+            <h2>Údaje zákazníka</h2>
+
+            <label>Jméno:</label><br>
+            <input type="text" id="jmeno"><br><br>
+
+            <label>Příjmení:</label><br>
+            <input type="text" id="prijmeni"><br><br>
+
+            <label>Email:</label><br>
+            <input type="email" id="email"><br><br>
+
+            <label>Telefon:</label><br>
+            <input type="tel" id="telefon">
+
+        </div>
+
+        <!-- KNIHA -->
+        <div class="produkt">
+
+            <h2>KNIHA HARRY POTTER</h2>
+
+            <div class="cena">
+                Cena: 399 Kč
+            </div>
+
+            <label>Počet kusů:</label><br>
+
+            <input type="number"
+                   id="kniha"
+                   min="0"
+                   value="0"
+                   onchange="spocitejCenu()">
+
+        </div>
+
+        <!-- PENÁL -->
+        <div class="produkt">
+
+            <h2>PENÁL</h2>
+
+            <div class="cena">
+                Cena: 199 Kč
+            </div>
+
+            <label>Počet kusů:</label><br>
+
+            <input type="number"
+                   id="penal"
+                   min="0"
+                   value="0"
+                   onchange="spocitejCenu()">
+
+        </div>
+
+        <!-- PASTELKY -->
+        <div class="produkt">
+
+            <h2>PASTELKY</h2>
+
+            <div class="cena">
+                Cena: 129 Kč
+            </div>
+
+            <label>Počet kusů:</label><br>
+
+            <input type="number"
+                   id="pastelky"
+                   min="0"
+                   value="0"
+                   onchange="spocitejCenu()">
+
+        </div>
+
+        <!-- FIXY -->
+        <div class="produkt">
+
+            <h2>FIXY</h2>
+
+            <div class="cena">
+                Cena: 99 Kč
+            </div>
+
+            <label>Počet kusů:</label><br>
+
+            <input type="number"
+                   id="fixy"
+                   min="0"
+                   value="0"
+                   onchange="spocitejCenu()">
+
+        </div>
+
+        <!-- PERO -->
+        <div class="produkt">
+
+            <h2>PERO</h2>
+
+            <div class="cena">
+                Cena: 25 Kč
+            </div>
+
+            <label>Počet kusů:</label><br>
+
+            <input type="number"
+                   id="pero"
+                   min="0"
+                   value="0"
+                   onchange="spocitejCenu()">
+
+        </div>
+
+        <!-- CELKOVÁ CENA -->
+        <div class="celkem">
+
+            Celková cena:
+            <span id="celkovaCena">0</span> Kč
+
+        </div>
+
+        <!-- TLAČÍTKO -->
+        <button onclick="odeslatObjednavku()">
+
+            ODESLAT OBJEDNÁVKU
+
+        </button>
+
+        <!-- ZPRÁVA -->
+        <div class="zprava" id="zprava"></div>
+
+    </div>
+
+    <script>
+
+        // FUNKCE PRO VÝPOČET CELKOVÉ CENY
+        function spocitejCenu() {
+
+            // ZÍSKÁNÍ POČTU KUSŮ
+            let kniha = Number(document.getElementById("kniha").value);
+            let penal = Number(document.getElementById("penal").value);
+            let pastelky = Number(document.getElementById("pastelky").value);
+            let fixy = Number(document.getElementById("fixy").value);
+            let pero = Number(document.getElementById("pero").value);
+
+            // VÝPOČET CENY
+            let celkem =
+                (kniha * 399) +
+                (penal * 199) +
+                (pastelky * 129) +
+                (fixy * 99) +
+                (pero * 25);
+
+            // ZOBRAZENÍ CENY
+            document.getElementById("celkovaCena").innerText = celkem;
+        }
+
+        // FUNKCE PRO ODESLÁNÍ OBJEDNÁVKY
+        
+function odeslatObjednavku() {
+
+    let jmeno = document.getElementById("jmeno").value;
+    let prijmeni = document.getElementById("prijmeni").value;
+    let email = document.getElementById("email").value;
+    let telefon = document.getElementById("telefon").value;
+
+    if (jmeno === "" || prijmeni === "" || email === "" || telefon === "") {
+        document.getElementById("zprava").innerText =
+            "Vyplňte prosím všechny osobní údaje.";
+        return;
+    }
+
+    let data = {
+        jmeno: jmeno,
+        prijmeni: prijmeni,
+        email: email,
+        telefon: telefon,
+        kniha: Number(document.getElementById("kniha").value),
+        penal: Number(document.getElementById("penal").value),
+        pastelky: Number(document.getElementById("pastelky").value),
+        fixy: Number(document.getElementById("fixy").value),
+        pero: Number(document.getElementById("pero").value),
+        celkovaCena: document.getElementById("celkovaCena").innerText
+    };
+
+    let predmet = "Nova objednavka BookPoint";
+
+    let telo =
+        "Jmeno: " + jmeno + "%0D%0A" +
+        "Prijmeni: " + prijmeni + "%0D%0A" +
+        "Email: " + email + "%0D%0A" +
+        "Telefon: " + telefon + "%0D%0A%0D%0A" +
+        "Kniha Harry Potter: " + data.kniha + " ks%0D%0A" +
+        "Penal: " + data.penal + " ks%0D%0A" +
+        "Pastelky: " + data.pastelky + " ks%0D%0A" +
+        "Fixy: " + data.fixy + " ks%0D%0A" +
+        "Pero: " + data.pero + " ks%0D%0A%0D%0A" +
+        "Celkova cena: " + data.celkovaCena + " Kc";
+
+    window.location.href =
+        "mailto:app@kostka-skola.cz?subject=" +
+        predmet +
+        "&body=" +
+        telo;
+
+    document.getElementById("zprava").innerText =
+        "Objednavka je pripravena k odeslani e-mailem.";
+}
+
+
+    </script>
+
+</body>
+</html>
